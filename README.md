@@ -10,7 +10,10 @@ This is a visual studio project template for decal plugins with builtin hot relo
 6. On Subsequent builds you should only rebuild the plugin project, not the loader.  This will cause the plugin to automatically be reloaded ingame with the new code. (If you need to rebuild the loader, you will need to shut down your client as it will be locked by decal)
 
 ### Additional Info
-Most if not all of your edits will take place in the `HotDecalPlugin`.`PluginLogic` class to start with. 
+
+**Important Note**: When the plugin is reloaded (when you are already ingame) it will miss decal events like Login.  This can be important if your plugin relies on events to setup state.
+
+Most if not all of your edits will take place in the `PluginLogic` class to start with. 
 
 All public fields inside of `PluginLogic` will automatically be serialized/unserialized between sessions.
 
