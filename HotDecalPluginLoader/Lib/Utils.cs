@@ -6,7 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace HotDecalPluginTemplate.Lib {
+namespace $safeprojectname$.Lib {
     static class Utils {
         #region Decal Helpers
         /// <summary>

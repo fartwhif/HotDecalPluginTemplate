@@ -7,8 +7,8 @@
     <ProjectGuid>{8C14BB82-BF95-41BB-A267-78543AF23B53}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>HotDecalPluginLoaderTemplate</RootNamespace>
-    <AssemblyName>HotDecalPlugin</AssemblyName>
+    <RootNamespace>$safeprojectname$</RootNamespace>
+    <AssemblyName>$safeprojectname$</AssemblyName>
     <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
@@ -40,7 +40,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="HotDecalPlugin.cs" />
+    <Compile Include="Plugin.cs" />
+    <Compile Include="PluginLogic.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup />

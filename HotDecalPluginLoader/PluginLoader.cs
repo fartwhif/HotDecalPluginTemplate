@@ -1,15 +1,13 @@
 ﻿using Decal.Adapter;
-using HotDecalPluginTemplate.Lib;
+using $safeprojectname$.Lib;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Reflection;
-using System.Text;
 
-namespace HotDecalPluginTemplate {
-    [FriendlyName("HotDecalPlugin")]
-    public class HotDecalPluginLoader : FilterBase {
+namespace $safeprojectname$ {
+    [FriendlyName("$projectname$")]
+    public class $safeprojectname$ : FilterBase {
         public string AccountName;
         public string CharacterName;
         public string ServerName;
@@ -26,20 +24,19 @@ namespace HotDecalPluginTemplate {
         /// <summary>
         /// Namespace of the plugin we want to hot reload
         /// </summary>
-        public static string PluginAssemblyNamespace { get { return "HotDecalPluginTemplate.HotDecalPlugin"; } }
+        public static string PluginAssemblyNamespace { get { return "$safeprojectname$Plugin.$safeprojectname$Plugin"; } }
 
         /// <summary>
         /// File name of the plugin we want to hot reload
         /// </summary>
-        public static string PluginAssemblyName { get { return "HotDecalPlugin.dll"; } }
+        public static string PluginAssemblyName { get { return "$safeprojectname$Plugin.dll"; } }
 
         /// <summary>
         /// Assembly directory (contains both loader and plugin dlls)
         /// </summary>
         public static string PluginAssemblyDirectory {
             get {
-                string fullPath = System.Reflection.Assembly.GetAssembly(typeof(HotDecalPluginLoader)).Location;
-                return System.IO.Path.GetDirectoryName(fullPath);
+                return System.IO.Path.GetDirectoryName(Assembly.GetAssembly(typeof($safeprojectname$)).Location);
             }
         }
 
@@ -173,6 +170,7 @@ namespace HotDecalPluginTemplate {
                 startupMethod.Invoke(pluginInstance, new object[] {
                     Host,
                     Core,
+                    PluginAssemblyDirectory,
                     AccountName,
                     CharacterName,
                     ServerName
